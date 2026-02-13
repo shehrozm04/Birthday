@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+section{ padding:80px 20px; }
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:75px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    margin:25px auto;
+    max-width:750px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    font-size:20px;
+    line-height:1.8;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d88;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+.countdown{
+    font-size:35px;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+    from{transform:scale(1);opacity:1;}
+    to{transform:scale(15);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+<source src="birthday.mp3" type="audio/mp3">
+</audio>
+
+<!-- 1 HERO -->
+<section>
+<h1>Happy Birthday My Love ❤️ <br>My Future Wife
+<div class="card">
+Farwa meri jaan, tum meri zindagi ki sab se khoobsurat blessing ho.  
+Main har roz Allah ka shukar ada karta hoon ke tum meri life ka hissa ho.
+</div>
+</section>
+
+<!-- 2 TYPING MESSAGE -->
+<section>
+<div class="card">
+<p id="typing"></p>
+</div>
+</section>
+
+<!-- 3 HAMARI KAHANI -->
+<section>
+<h2 style="font-size:40px;">Hamari Kahani 💕</h2>
+
+<div class="card">
+<strong>Pehli Mulaqat 🤍</strong><br>
+Woh lamha jab sab kuch change ho gaya.
+</div>
+
+<div class="card">
+<strong>Dosti se Mohabbat ❤️</strong><br>
+Roz baatein aur phir dil ka rishta.
+</div>
+
+<div class="card">
+<strong>Engagement 2027 InshaAllah 💍</strong><br>
+Woh din jiska hum intezar kar rahe hain.
+</div>
+
+<div class="card">
+<strong>Future Together ✨</strong><br>
+Nikah, sapne aur poori zindagi saath.
+</div>
+</section>
+
+<!-- 4 10 REASONS -->
+<section>
+<h2 style="font-size:40px;">10 Reasons Why I Love You ❤️</h2>
+<div class="card">Your smile that brightens my world.</div>
+<div class="card">Your care and concern for me.</div>
+<div class="card">Your patience and understanding.</div>
+<div class="card">Your faith in us.</div>
+<div class="card">Your prayers for me.</div>
+<div class="card">Your soft heart.</div>
+<div class="card">Your loyalty.</div>
+<div class="card">Your respect.</div>
+<div class="card">Your unconditional love.</div>
+<div class="card">Because you are mine and I am blessed.</div>
+</section>
+
+<!-- 5 LOVE LETTER -->
+<section>
+<div class="card">
+Main wada karta hoon ke har mushkil mein tumhara saath dunga.  
+Tum meri dua ho aur mera future ho.
+</div>
+</section>
+
+<!-- 6 PROMISE -->
+<section>
+<h2>Mera Wada 🤍</h2>
+<div class="card">
+Main hamesha tumhari izzat karunga aur tumhe khush rakhne ki puri koshish karunga.
+</div>
+</section>
+
+<!-- 7 COUNTDOWN -->
+<section>
+<h2>Countdown to 15 February ⏳</h2>
+<div class="countdown" id="countdown"></div>
+</section>
+
+<!-- 8 SURPRISE -->
+<section>
+<button onclick="document.getElementById('gift').style.display='block'">
+Click for Surprise 🎁
+</button>
+<div id="gift" style="display:none;" class="card">
+Tum meri zindagi ka sab se khoobsurat gift ho ❤️
+</div>
+</section>
+
+<!-- 9 FIREWORKS -->
+<section>
+<button onclick="celebrate()">Start Celebration 🎉</button>
+</section>
+
+<!-- 10 DUA -->
+<section>
+<div class="card">
+Allah tumhe lambi aur khush zindagi de aur hamara rishta hamesha mazboot rakhe. Ameen ❤️
+</div>
+</section>
+
+<!-- 11 MUSIC SECTION -->
+<section>
+<h2>Hamara Special Song 🎵</h2>
+<button onclick="playMusic()">Play Music</button>
+<button onclick="pauseMusic()">Pause Music</button>
+</section>
+
+<script>
+
+/* Typing */
+let text="Farwa meri jaan, tum mera sukoon ho, meri khushi ho, aur meri har dua ka jawab ho. Main tumse sirf mohabbat nahi karta, main tumhari izzat karta hoon aur tumhe apna future maanta hoon.";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,40);
+    }
+}
+type();
+
+/* 15 Feb Countdown */
+let now = new Date();
+let year = now.getFullYear();
+let target = new Date(year,1,15);
+if(now > target){ target = new Date(year+1,1,15); }
+
+setInterval(function(){
+    let distance = target - new Date().getTime();
+    let days = Math.floor(distance/(1000*60*60*24));
+    let hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    let minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    let seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+    days+" Days "+hours+" Hours "+minutes+" Minutes "+seconds+" Seconds";
+},1000);
+
+/* Hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},500);
+
+/* Fireworks */
+function celebrate(){
+    for(let i=0;i<25;i++){
+        let fire=document.createElement("div");
+        fire.className="firework";
+        fire.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+        fire.style.left=Math.random()*100+"vw";
+        fire.style.top=Math.random()*100+"vh";
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),1000);
+    }
+}
+
+/* Music */
+let music=document.getElementById("bgMusic");
+function playMusic(){ music.play(); }
+function pauseMusic(){ music.pause(); }
+
+</script>
+
+</body>
+</html>
